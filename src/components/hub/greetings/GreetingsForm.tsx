@@ -46,7 +46,8 @@ const GreetingsForm = () => {
     setSubmitError(null)
 
     try {
-      await CreateContact({ ...values, met_place: 'TTU' })
+      const code = new URLSearchParams(window.location.search).get('code')?.trim()
+      await CreateContact({ ...values, met_place: code || null })
       form.reset(defaultValues)
       setSubmitted(true)
     } catch (error) {
