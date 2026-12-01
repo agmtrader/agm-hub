@@ -1,5 +1,5 @@
 import { accessAPI } from "../api"
-import { Account, RegistrationTasksResponse, PendingTasksResponse, DocumentSubmissionRequest, AllForms, InternalAccount, AccountWritePayload, ProductCountryBundlesResponse, DepositInstruction, WithdrawalInstruction, AccountScreening, FinancialRangesResponse, BusinessAndOccupationResponse, ActiveBankInstructionsResponse, WithdrawableCashResponse, FinancialInformationUpdate, InvestmentExperience } from "@/lib/clients/account"
+import { Account, RegistrationTasksResponse, PendingTasksResponse, DocumentSubmissionRequest, AllForms, InternalAccount, AccountWritePayload, ProductCountryBundlesResponse, DepositInstruction, WithdrawalInstruction,  FinancialRangesResponse, BusinessAndOccupationResponse, ActiveBankInstructionsResponse, WithdrawableCashResponse, FinancialInformationUpdate, InvestmentExperience } from "@/lib/clients/account"
 import { IDResponse } from "@/lib/clients/base"
 import { InternalDocument, InternalDocumentPayload } from "@/lib/clients/documents"
 import type { Application, IBKRDocument } from "@/lib/clients/application"
@@ -106,11 +106,6 @@ export async function SendAccountToIBKR(
 export async function ReadAccountInstruction(accountID: string): Promise<any> {
     const response: any = await accessAPI(`/accounts/instructions?account_id=${accountID}`, 'GET')
     return response
-}
-
-export async function ReadAccountScreenings(accountID: string): Promise<AccountScreening[]> {
-    const report: AccountScreening[] = (await accessAPI(`/accounts/screening?account_id=${accountID}`, 'GET'))
-    return report
 }
 
 // Account Management
