@@ -1,4 +1,5 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect } from "react";
+import { ensureApplicationHolderIds } from "@/utils/clients/application-holder-ids";
 import { UseFormReturn } from "react-hook-form";
 import { Input } from "@/components/ui/input";
 import {
@@ -17,18 +18,10 @@ import { useTranslationProvider } from '@/utils/providers/TranslationProvider';
 import { Card, CardTitle, CardHeader, CardContent } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { DateTimePicker } from "@/components/ui/datetime-picker";
-import { format as formatDateFns } from "date-fns";
+import { format as formatDateFns, parseISO } from "date-fns";
 import StatesFormField from "@/components/misc/StatesFormField";
 import { BusinessAndOccupation } from '@/lib/clients/account';
 import { Label } from '@/components/ui/label';
-
-const generateUUID = () => {
-  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
-    const r = Math.random() * 16 | 0;
-    const v = c == 'x' ? r : (r & 0x3 | 0x8);
-    return v.toString(16);
-  });
-};
 
 interface PersonalInfoStepProps {
   form: UseFormReturn<Application>;
@@ -42,8 +35,6 @@ const PersonalInfoStep = ({ form, businessAndOccupations, referrer, setReferrer 
 
   const { t } = useTranslationProvider();
 
-  const externalIdRef = useRef<string>(generateUUID())
-  const secondHolderIdRef = useRef<string>(generateUUID())
 
   const accountType = form.watch("customer.type");
 
@@ -78,71 +69,13 @@ const PersonalInfoStep = ({ form, businessAndOccupations, referrer, setReferrer 
     }
   };
 
-  // External IDs are used to identify the account holder in IBKR, and need to be unique per person. This function sets the unique external IDs for the customer, account, account holders, and users.
-  // All accounts have a primary holder, so the external ID for the customer, account, first user and first account holder are the same.
-  const syncExternalIds = (
-    currentAccountType?: string,
-    value?: Application,
-    name?: string
-  ) => {
-    syncIfEmpty("customer.externalId", externalIdRef.current);
-    syncIfEmpty("accounts.0.externalId", externalIdRef.current);
-    syncIfEmpty("users.0.externalUserId", externalIdRef.current);
-    syncIfEmpty("users.0.externalIndividualId", externalIdRef.current);
-
-    if (currentAccountType === "INDIVIDUAL") {
-      syncIfEmpty(
-        "customer.accountHolder.accountHolderDetails.0.externalId",
-        externalIdRef.current
-      );
-    } else if (currentAccountType === "JOINT") {
-      syncIfEmpty(
-        "customer.jointHolders.firstHolderDetails.0.externalId",
-        externalIdRef.current
-      );
-      syncIfEmpty(
-        "customer.jointHolders.secondHolderDetails.0.externalId",
-        secondHolderIdRef.current
-      );
-      syncIfEmpty("users.1.externalUserId", secondHolderIdRef.current);
-      syncIfEmpty("users.1.externalIndividualId", secondHolderIdRef.current);
-    } else if (currentAccountType === "ORG") {
-      syncIfEmpty(
-        "customer.organization.associatedEntities.associatedIndividuals.0.externalId",
-        externalIdRef.current
-      );
-    }
-
-    if (currentAccountType === "JOINT") {
-      const firstHolderExternalId = form.getValues(
-        "customer.jointHolders.firstHolderDetails.0.externalId"
-      );
-      if (firstHolderExternalId) {
-        syncDefaults("customer.externalId", firstHolderExternalId);
-        syncDefaults("accounts.0.externalId", firstHolderExternalId);
-      }
-    } else {
-      if ((form.getValues("users") || []).length > 1) {
-        form.setValue("users", (form.getValues("users") as any[]).slice(0, 1));
-      }
-    }
-
-    if (!name || !name.startsWith("customer.jointHolders")) return;
-
-    const firstId = value?.customer?.jointHolders?.firstHolderDetails?.[0]?.externalId;
-    const secondId = value?.customer?.jointHolders?.secondHolderDetails?.[0]?.externalId;
-
-    if (firstId) {
-      syncDefaults("users.0.externalUserId", firstId);
-      syncDefaults("users.0.externalIndividualId", firstId);
-      syncDefaults("customer.externalId", firstId);
-      syncDefaults("accounts.0.externalId", firstId);
-    }
-
-    if (secondId) {
-      syncDefaults("users.1.externalUserId", secondId);
-      syncDefaults("users.1.externalIndividualId", secondId);
-    }
+  const syncExternalIds = () => {
+    ensureApplicationHolderIds({
+      get: path => form.getValues(path as any),
+      set: (path, value) => syncDefaults(path, value),
+    });
+    const users = form.getValues('users') || [];
+    if (form.getValues('customer.type') !== 'JOINT' && users.length > 1) form.setValue('users', users.slice(0, 1));
   };
 
   // Prefixes are used to identify the account holder in IBKR, and need to be set to all users and the customer.
@@ -708,6 +641,7 @@ const PersonalInfoStep = ({ form, businessAndOccupations, referrer, setReferrer 
   };
 
   useEffect(() => {
+    syncExternalIds();
     const subscription = form.watch((value, { name }) => {
 
       if (name === 'documents' || name?.startsWith('documents.')) return;
@@ -716,7 +650,7 @@ const PersonalInfoStep = ({ form, businessAndOccupations, referrer, setReferrer 
       const holderPaths = taxResidencyPathsByType[currentAccountType ?? ""] ?? [];
 
       // Account Type Changes
-      syncExternalIds(currentAccountType, value as Application, name);
+      if (!name || name === 'customer.type' || name.endsWith('.externalId')) syncExternalIds();
       syncPrefixes(currentAccountType, value as Application, name);
 
       // Application Wide Changes
@@ -729,7 +663,7 @@ const PersonalInfoStep = ({ form, businessAndOccupations, referrer, setReferrer 
       syncSourcesOfWealth(value as Application, name);
       syncOrganizationBusinessDescription(value as Application, name);
 
-      updateW8Documents();
+      if (!name || name === 'customer.type' || /\.name\.(first|last)$/.test(name)) updateW8Documents();
 
     });
 
@@ -801,8 +735,8 @@ const PersonalInfoStep = ({ form, businessAndOccupations, referrer, setReferrer 
       });
     };
 
-    const subscription = form.watch(() => {
-      validateIdentities();
+    const subscription = form.watch((_, { name }) => {
+      if (!name || name === 'customer.type' || name.endsWith('identificationType') || name.includes('.identification.')) validateIdentities();
     });
 
     validateIdentities();
@@ -1064,11 +998,12 @@ const PersonalInfoStep = ({ form, businessAndOccupations, referrer, setReferrer 
                 </div>
                 <FormControl>
                   <DateTimePicker
-                    value={field.value ? new Date(field.value) : undefined}
+                    value={field.value ? parseISO(field.value) : undefined}
                     onChange={(date) =>
                       field.onChange(date ? formatDateFns(date, "yyyy-MM-dd") : "")
                     }
                     granularity="day"
+                    displayFormat={{ hour24: 'PPP', hour12: 'PPP' }}
                   />
                 </FormControl>
               </FormItem>
@@ -1217,11 +1152,12 @@ const PersonalInfoStep = ({ form, businessAndOccupations, referrer, setReferrer 
                 </div>
                 <FormControl>
                   <DateTimePicker
-                    value={field.value ? new Date(field.value) : undefined}
+                    value={field.value ? parseISO(field.value) : undefined}
                     onChange={(date) =>
                       field.onChange(date ? formatDateFns(date, "yyyy-MM-dd") : "")
                     }
                     granularity="day"
+                    displayFormat={{ hour24: 'PPP', hour12: 'PPP' }}
                   />
                 </FormControl>
               </FormItem>

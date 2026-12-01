@@ -3,6 +3,8 @@ import { unwrapApiResult } from "../api-result"
 import { Contact, ContactPayload } from "@/lib/clients/contact"
 import { IDResponse } from "@/lib/clients/base"
 import { InternalDocument } from "@/lib/clients/documents"
+import type { Application } from '@/lib/clients/application'
+import { applicationIdentityFingerprint } from './application-holder-identity'
 
 export async function CreateContact(contact: ContactPayload): Promise<IDResponse> {
     const contactResponse: Contact = await accessAPI('/contacts/create', 'POST', { 'contact': contact })
@@ -140,12 +142,15 @@ export type ApplicationLinkedContact = {
     outcome: 'matched' | 'created'
 }
 
-export async function ReconcileApplicationContacts(accountId: string): Promise<ApplicationLinkedContact[]> {
+export async function ReconcileApplicationContacts(accountId: string, application?: Application): Promise<ApplicationLinkedContact[]> {
+    const fingerprint = application ? await applicationIdentityFingerprint(application) : undefined
     const result = unwrapApiResult<{ linked_contacts: ApplicationLinkedContact[] }>(
-        await accessAPIResult('/contacts/reconcile_application', 'POST', { account_id: accountId })
+        await accessAPIResult('/contacts/reconcile_application', 'POST', { account_id: accountId,
+            ...(fingerprint ? { expected_identity_fingerprint: fingerprint } : {}) })
     )
     if (!Array.isArray(result?.linked_contacts) || result.linked_contacts.length === 0
-        || result.linked_contacts.some(contact => !contact.contact_id)) {
+        || result.linked_contacts.some(contact => !contact.contact_id)
+        || new Set(result.linked_contacts.map(contact => contact.contact_id)).size !== result.linked_contacts.length) {
         throw new Error('Contact setup did not return the required holders. Please retry.')
     }
     return result.linked_contacts
