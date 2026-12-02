@@ -480,10 +480,10 @@
             "objective": {
                 "title": "¿Cuál es el propósito principal de esta inversión?",
                 "option_1": "Proteger el capital invertido",
-                "option_2": "Generar ingresos con fluctuaciones limitadas",
-                "option_3": "Equilibrar ingresos y crecimiento a largo plazo",
-                "option_4": "Priorizar el crecimiento a largo plazo y mantener algo de ingresos",
-                "option_5": "Priorizar el crecimiento a largo plazo y aceptar fluctuaciones grandes"
+                "option_2": "Generar ingresos con pocas fluctuaciones",
+                "option_3": "Generar ingresos y crecimiento a largo plazo",
+                "option_4": "Crecimiento a largo plazo y mantener algo de ingresos",
+                "option_5": "Crecimiento a largo plazo y aceptar fluctuaciones grandes"
             },
             "time_horizon": {
                 "title": "¿Cuándo espera necesitar una parte importante de este dinero?",
@@ -510,8 +510,8 @@
                 "option_5": "12 meses o más"
             },
             "loss_impact": {
-                "title": "Si esta inversión perdiera permanentemente el 20% de su valor, ¿cómo afectaría sus finanzas?",
-                "option_1": "Me costaría cubrir gastos u obligaciones esenciales",
+                "title": "Si esta inversión perdiera permanentemente un 20% de su valor, ¿cómo afectaría sus finanzas?",
+                "option_1": "Me costaría cubrir los gastos u obligaciones esenciales",
                 "option_2": "Tendría que posponer considerablemente una meta financiera importante",
                 "option_3": "Podría cubrir mis necesidades, pero una meta prevista se vería afectada",
                 "option_4": "Haría pequeños ajustes en gastos no esenciales",
@@ -526,7 +526,7 @@
                 "option_5": "25% o más"
             },
             "drawdown_response": {
-                "title": "Su portafolio diversificado cae un 20% en tres meses. Sus metas y plazos siguen siendo los mismos. ¿Qué haría probablemente?",
+                "title": "Si su portafolio diversificado baja un 20% en tres meses. Sus metas y plazos siguen siendo los mismos. ¿Qué haría probablemente?",
                 "option_1": "Trasladar todo el portafolio a inversiones de menor riesgo",
                 "option_2": "Trasladar la mayor parte a inversiones de menor riesgo",
                 "option_3": "Reducir el riesgo en una parte del portafolio",

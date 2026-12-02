@@ -480,10 +480,10 @@
             "objective": {
                 "title": "What is the main purpose of this investment?",
                 "option_1": "Preserve the money I invest",
-                "option_2": "Generate income with limited fluctuations",
-                "option_3": "Balance income and long-term growth",
-                "option_4": "Prioritize long-term growth while keeping some income",
-                "option_5": "Prioritize long-term growth and accept large fluctuations"
+                "option_2": "Generate income with few fluctuations",
+                "option_3": "Generate income and long-term growth",
+                "option_4": "Long-term growth while maintaining some income",
+                "option_5": "Long-term growth and accepting large fluctuations"
             },
             "time_horizon": {
                 "title": "When do you expect to need a substantial part of this money?",
