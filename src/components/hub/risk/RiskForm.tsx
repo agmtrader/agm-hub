@@ -227,11 +227,11 @@ const RiskForm = () => {
                       className="flex flex-col"
                     >
                       {q.choices.map((choice) => (
-                        <FormItem key={choice.value} className="flex flex-wrap gap-x-3 gap-y-2 items-center space-y-0 rounded-md py-2">
+                        <FormItem key={choice.value} className="flex flex-row flex-nowrap items-center gap-x-3 gap-y-0 space-y-0 rounded-md py-2">
                           <FormControl>
                             <RadioGroupItem value={String(choice.value)} />
                           </FormControl>
-                          <FormLabel className="min-w-0 flex-1 font-normal leading-relaxed cursor-pointer">{choice.label}</FormLabel>
+                          <FormLabel className="min-w-0 flex-1 cursor-pointer text-left font-normal leading-relaxed">{choice.label}</FormLabel>
                         </FormItem>
                       ))}
                     </RadioGroup>
