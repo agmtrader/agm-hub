@@ -377,6 +377,7 @@ const IBKRApplicationForm = ({ prefetchedData = null }: Props) => {
           fieldsToValidate.push('customer.organization.identifications');
           fieldsToValidate.push('customer.organization.accountSupport');
           fieldsToValidate.push('customer.organization.associatedEntities');
+          fieldsToValidate.push('customer.organization.beneficialOwnership');
         }
       } else if (currentStep === FormStep.FINANCIAL_INFO) {
         fieldsToValidate = [
