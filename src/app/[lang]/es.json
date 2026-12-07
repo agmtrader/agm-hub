@@ -289,7 +289,7 @@
             },
             "regulatory": {
                 "regulatory_information": "Información Regulatoria",
-                "affiliation": "¿Está el solicitante o algún familiar inmediato que resida en el mismo hogar registrado como corredor de bolsa (broker-dealer) o es empleado, director o propietario de una firma de corretaje de valores o materias primas?",
+                "affiliation": "¿Está el solicitante o algún familiar inmediato que resida en el mismo hogar registrado como corredor de bolsa (broker-dealer) en los Estados Unidos, o es empleado, director o propietario de una firma de corretaje de valores o materias primas en los Estados Unidos?",
                 "employee_pub_trade": "¿Son los propietarios, u otros no propietarios listados en la cuenta, empleados de una empresa que cotiza en bolsa?",
                 "control_pub_traded": "¿Controlan los propietarios, u otros no propietarios listados en la cuenta, una empresa que cotiza en bolsa?",
                 "affiliation_no": "El solicitante no está afiliado a un corredor de bolsa, director o propietario de una firma de corretaje de valores o materias primas",

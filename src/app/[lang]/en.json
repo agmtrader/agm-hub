@@ -289,7 +289,7 @@
             },
             "regulatory": {
                 "regulatory_information": "Regulatory Information",
-                "affiliation": "Is the applicant or any immediate family member who resides in the same household, registered as a broker-dealer or an employee, director or owner of a securities or commodities brokerage firm?",
+                "affiliation": "Is the applicant or any immediate family member who resides in the same household registered as a broker-dealer in the United States, or an employee, director, or owner of a securities or commodities brokerage firm in the United States?",
                 "employee_pub_trade": "Are the owners of, or other non-owners listed on, the account Employees of a publicly traded company? ",
                 "control_pub_traded": "Do the owners of, or other non-owners listed on, the account Control a publicly traded company?",
                 "affiliation_no": "Applicant is not affiliated with a broker-dealer, director, or owner of a securities or commodities brokerage firm",
