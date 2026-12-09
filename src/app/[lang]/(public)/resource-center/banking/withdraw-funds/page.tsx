@@ -33,13 +33,17 @@ const guideContent = {
     },
     stepsSummary: {
       label: 'Steps',
-      value: 'Around 3 main actions',
+      value: 'Bank setup and withdrawal',
       detail:
-        'Choose or add destination instructions, enter the amount, then pass the security check and submit the request.',
+        'Choose a saved destination or add one first, then submit a separate withdrawal request.',
     },
     instructionsTitle: 'Enter a Withdrawal Request',
     intro: 'Use the Transfer Funds area in Client Portal to submit a withdrawal request.',
     steps: [
+      {
+        title: 'Sign in to Client Portal',
+        body: 'Sign in to your IBKR Client Portal and complete any security check requested.',
+      },
       {
         title: 'Open Transfer Funds',
         body: 'Click Transfer & Pay, then Transfer Funds.',
@@ -55,23 +59,28 @@ const guideContent = {
       },
       {
         title: 'Select or add withdrawal instructions',
-        body: 'Choose existing saved withdrawal information, or enter new withdrawal instructions if needed.',
+        body: 'If your bank information is already saved, select it and continue to the withdrawal amount. Otherwise, choose to add new withdrawal instructions and select the available transfer method.',
       },
       {
-        title: 'Enter withdrawal details',
-        body: 'Select the currency, enter the amount, and complete any requested destination or bank details.',
+        title: 'Add and confirm new bank information, if needed',
+        body: 'Enter the currency and bank details IBKR requests. Review the information and complete any identity or security confirmation to save it.',
+        note: 'Saving bank information does not submit a withdrawal or move money. You still need to create a withdrawal request.',
       },
       {
-        title: 'Review and continue',
-        body: 'Review the withdrawal details carefully, then click Continue.',
+        title: 'Start the withdrawal',
+        body: 'After saving a new destination, use Create Transfer if offered, or return to Transfer & Pay, then Transfer Funds, and choose the withdrawal option. Select your saved bank information.',
       },
       {
-        title: 'Verify your identity',
-        body: 'If prompted, complete the required security check using your login credentials, two-factor device, or confirmation code.',
+        title: 'Enter the withdrawal amount',
+        body: 'Enter the amount and complete any other withdrawal details requested. Review the destination, currency, amount and any displayed fees, then continue.',
       },
       {
-        title: 'Submit the request',
-        body: 'Confirm the withdrawal request and wait for IBKR to show the final submission status.',
+        title: 'Confirm and submit the withdrawal',
+        body: 'Complete any identity or security check IBKR requests for the withdrawal, then submit it.',
+      },
+      {
+        title: 'Check the submission confirmation',
+        body: 'Look for confirmation that the withdrawal was submitted and keep the reference number if one is shown. Submission does not mean the funds have arrived at your bank.',
       },
     ],
   },
@@ -96,13 +105,17 @@ const guideContent = {
     },
     stepsSummary: {
       label: 'Pasos',
-      value: 'Unas 3 acciones principales',
+      value: 'Configurar el banco y retirar',
       detail:
-        'Elija o agregue las instrucciones de destino, ingrese el monto y luego pase la validación de seguridad para enviar la solicitud.',
+        'Elija un destino guardado o agregue uno primero; luego envíe una solicitud de retiro por separado.',
     },
     instructionsTitle: 'Ingresar una solicitud de retiro',
     intro: 'Use el área de Transfer Funds en Client Portal para enviar una solicitud de retiro.',
     steps: [
+      {
+        title: 'Ingrese a Client Portal',
+        body: 'Inicie sesión en su IBKR Client Portal y complete cualquier validación de seguridad que se le solicite.',
+      },
       {
         title: 'Abra Transfer Funds',
         body: 'Haga clic en Transfer & Pay y luego en Transfer Funds.',
@@ -118,23 +131,28 @@ const guideContent = {
       },
       {
         title: 'Seleccione o agregue instrucciones de retiro',
-        body: 'Elija instrucciones de retiro ya guardadas o ingrese nuevas instrucciones si hace falta.',
+        body: 'Si ya tiene información bancaria guardada, selecciónela y continúe al monto del retiro. De lo contrario, elija agregar nuevas instrucciones de retiro y seleccione el método de transferencia disponible.',
       },
       {
-        title: 'Ingrese los detalles del retiro',
-        body: 'Seleccione la moneda, ingrese el monto y complete cualquier dato de destino o datos bancarios que se pidan.',
+        title: 'Agregue y confirme los datos bancarios nuevos, si hace falta',
+        body: 'Ingrese la moneda y los datos bancarios que IBKR solicite. Revise la información y complete la confirmación de identidad o seguridad que se le pida para guardarla.',
+        note: 'Guardar la información bancaria no envía un retiro ni mueve dinero. Todavía debe crear una solicitud de retiro.',
       },
       {
-        title: 'Revise y continúe',
-        body: 'Revise con cuidado los detalles del retiro y luego haga clic en Continue.',
+        title: 'Inicie el retiro',
+        body: 'Después de guardar un destino nuevo, use Create Transfer si aparece, o regrese a Transfer & Pay, luego a Transfer Funds y elija la opción de retiro. Seleccione la información bancaria guardada.',
       },
       {
-        title: 'Verifique su identidad',
-        body: 'Si se lo piden, complete la validación de seguridad con sus credenciales, dispositivo de doble factor o código de confirmación.',
+        title: 'Ingrese el monto del retiro',
+        body: 'Ingrese el monto y complete los demás datos del retiro que se soliciten. Revise el destino, la moneda, el monto y los cargos que se muestren; luego continúe.',
       },
       {
-        title: 'Envíe la solicitud',
-        body: 'Confirme la solicitud de retiro y espere a que IBKR muestre el estado final del envío.',
+        title: 'Confirme y envíe el retiro',
+        body: 'Complete la validación de identidad o seguridad que IBKR solicite para el retiro y luego envíe la solicitud.',
+      },
+      {
+        title: 'Compruebe la confirmación de envío',
+        body: 'Busque la confirmación de que se envió el retiro y guarde el número de referencia si aparece. El envío no significa que los fondos ya hayan llegado a su banco.',
       },
     ],
   },
